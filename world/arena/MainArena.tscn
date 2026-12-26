@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://fpgnv67hcial"]
+
+[ext_resource type="Script" uid="uid://dg2tctn4thnp4" path="res://world/arena/MainArena.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://entities/player/Player16.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://world/props/LanternProp.tscn" id="3_lantern"]
+[ext_resource type="PackedScene" path="res://ui/MinimalHUD.tscn" id="4_hud"]
+[ext_resource type="Script" uid="uid://r4btqndwuipp" path="res://world/arena/WaveManager.gd" id="5_waves"]
+[ext_resource type="PackedScene" path="res://ui/MainMenu.tscn" id="6_menu"]
+[ext_resource type="PackedScene" path="res://ui/PauseMenu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" path="res://ui/MobileControls.tscn" id="8_mobile"]
+[ext_resource type="PackedScene" path="res://ui/CrosshairHUD.tscn" id="9_crosshair"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_HD2D"]
+sky_top_color = Color(0.36, 0.48, 0.62, 1)
+sky_horizon_color = Color(0.72, 0.65, 0.54, 1)
+sky_curve = 0.32
+ground_bottom_color = Color(0.18, 0.21, 0.16, 1)
+ground_horizon_color = Color(0.72, 0.65, 0.54, 1)
+ground_curve = 0.35
+sun_angle_max = 0.0
+use_debanding = false
+
+[sub_resource type="Sky" id="Sky_HD2D"]
+sky_material = SubResource("SkyMat_HD2D")
+
+[sub_resource type="Environment" id="Env_HD2D"]
+background_mode = 2
+background_color = Color(0.24, 0.23, 0.2, 1)
+sky = SubResource("Sky_HD2D")
+ambient_light_source = 2
+ambient_light_color = Color(0.46, 0.48, 0.42, 1)
+ambient_light_energy = 0.52
+glow_enabled = true
+glow_intensity = 0.65
+glow_bloom = 0.04
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.72, 0.65, 0.54, 1)
+fog_density = 0.011
+
+[sub_resource type="PlaneMesh" id="Mesh_OuterForest"]
+size = Vector2(128, 128)
+
+[sub_resource type="PlaneMesh" id="Mesh_Ground"]
+size = Vector2(30, 30)
+
+[sub_resource type="BoxShape3D" id="Shape_Ground"]
+size = Vector3(30, 0.4, 30)
+
+[sub_resource type="BoxShape3D" id="Shape_BorderNS"]
+size = Vector3(30, 2, 0.6)
+
+[sub_resource type="BoxShape3D" id="Shape_BorderEW"]
+size = Vector3(0.6, 2, 30)
+
+[sub_resource type="BoxMesh" id="Mesh_Rock"]
+size = Vector3(1.8, 1.1, 1.4)
+
+[sub_resource type="BoxShape3D" id="Shape_Rock"]
+size = Vector3(1.8, 1.1, 1.4)
+
+[sub_resource type="BoxMesh" id="Mesh_CoverWall"]
+size = Vector3(3.6, 1.2, 0.7)
+
+[sub_resource type="BoxShape3D" id="Shape_CoverWall"]
+size = Vector3(3.6, 1.2, 0.7)
+
+[node name="MainArena" type="Node3D" unique_id=140765144]
+script = ExtResource("1_arena")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1386052706]
+transform = Transform3D(0.819152, 0.383022, -0.426029, 0, 0.743145, 0.669131, 0.573576, -0.54812, 0.60875, 0, 12, 0)
+light_color = Color(1, 0.88, 0.68, 1)
+light_energy = 1.45
+shadow_enabled = true
+directional_shadow_max_distance = 45.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=40913271]
+environment = SubResource("Env_HD2D")
+
+[node name="OuterForestFloor" type="MeshInstance3D" parent="." unique_id=575874316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("Mesh_OuterForest")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=687589037]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1747536584]
+mesh = SubResource("Mesh_Ground")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1227395929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("Shape_Ground")
+
+[node name="ArenaBorders" type="StaticBody3D" parent="." unique_id=134437823]
+collision_layer = 32
+collision_mask = 0
+
+[node name="North" type="CollisionShape3D" parent="ArenaBorders" unique_id=1955983741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -14.7)
+shape = SubResource("Shape_BorderNS")
+
+[node name="South" type="CollisionShape3D" parent="ArenaBorders" unique_id=1151800892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.7)
+shape = SubResource("Shape_BorderNS")
+
+[node name="West" type="CollisionShape3D" parent="ArenaBorders" unique_id=1636434767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.7, 1, 0)
+shape = SubResource("Shape_BorderEW")
+
+[node name="East" type="CollisionShape3D" parent="ArenaBorders" unique_id=1405601795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 1, 0)
+shape = SubResource("Shape_BorderEW")
+
+[node name="GrayboxProps" type="Node3D" parent="." unique_id=918120545]
+
+[node name="RockWest" type="StaticBody3D" parent="GrayboxProps" unique_id=300736041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="GrayboxProps/RockWest" unique_id=2017951141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("Mesh_Rock")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrayboxProps/RockWest" unique_id=1793660521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("Shape_Rock")
+
+[node name="RockEast" type="StaticBody3D" parent="GrayboxProps" unique_id=951534678]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 4.8, 0, -1.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="GrayboxProps/RockEast" unique_id=764389772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("Mesh_Rock")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrayboxProps/RockEast" unique_id=1020261616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("Shape_Rock")
+
+[node name="CoverWallNorth" type="StaticBody3D" parent="GrayboxProps" unique_id=444224918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="GrayboxProps/CoverWallNorth" unique_id=165193052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("Mesh_CoverWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrayboxProps/CoverWallNorth" unique_id=738308363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Shape_CoverWall")
+
+[node name="LanternProp" parent="GrayboxProps/CoverWallNorth" unique_id=914061811 instance=ExtResource("3_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.2, 0)
+
+[node name="CoverWallSouth" type="StaticBody3D" parent="GrayboxProps" unique_id=26749586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 4.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="GrayboxProps/CoverWallSouth" unique_id=1152525079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("Mesh_CoverWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrayboxProps/CoverWallSouth" unique_id=1228981983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Shape_CoverWall")
+
+[node name="TreesRoot" type="Node3D" parent="." unique_id=854531049]
+
+[node name="GrassMultiMesh" type="MultiMeshInstance3D" parent="." unique_id=1473020330]
+
+[node name="Player" parent="." unique_id=1034888931 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2)
+
+[node name="EntitiesRoot" type="Node3D" parent="." unique_id=1618262745]
+
+[node name="MenuCamera" type="Camera3D" parent="." unique_id=42511330]
+transform = Transform3D(0.927184, 0.09, -0.363, 0, 0.97, 0.242, 0.374607, -0.224, 0.9, -5.5, 2.5, 7.2)
+current = true
+fov = 45.0
+
+[node name="WaveManager" type="Node" parent="." unique_id=344942313]
+script = ExtResource("5_waves")
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=309401965]
+process_mode = 3
+
+[node name="MinimalHUD" parent="HUDLayer" unique_id=70477987 instance=ExtResource("4_hud")]
+visible = false
+
+[node name="CrosshairHUD" parent="HUDLayer" instance=ExtResource("9_crosshair")]
+visible = false
+
+[node name="MainMenu" parent="HUDLayer" unique_id=1994380440 instance=ExtResource("6_menu")]
+
+[node name="PauseMenu" parent="HUDLayer" unique_id=2037569883 instance=ExtResource("7_pause")]
+
+[node name="FadeOverlay" type="ColorRect" parent="HUDLayer" unique_id=1072265648]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="MobileControls" parent="." unique_id=1831848329 instance=ExtResource("8_mobile")]

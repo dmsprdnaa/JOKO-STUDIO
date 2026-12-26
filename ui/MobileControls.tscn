@@ -1,0 +1,188 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/MobileControls.gd" id="1_mc"]
+[ext_resource type="Script" path="res://ui/VirtualJoystick.gd" id="2_joy"]
+[ext_resource type="Script" path="res://ui/TouchButton.gd" id="3_btn"]
+[ext_resource type="Script" path="res://ui/CameraDragZone.gd" id="4_drag"]
+
+[node name="MobileControls" type="CanvasLayer"]
+layer = 5
+visible = false
+script = ExtResource("1_mc")
+
+[node name="RootControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CameraDragZone" type="Control" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 0.65
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_drag")
+
+[node name="LeftJoystick" type="Control" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -268.0
+offset_right = 334.0
+offset_bottom = -10.0
+grow_vertical = 0
+script = ExtResource("2_joy")
+is_floating = true
+base_radius = 58.0
+knob_radius = 24.0
+deadzone = 0.12
+show_fire_ring = false
+show_sprint_ring = true
+is_aim_stick = false
+
+[node name="RightJoystick" type="Control" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -334.0
+offset_top = -268.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("2_joy")
+is_floating = true
+base_radius = 60.0
+knob_radius = 24.0
+deadzone = 0.18
+show_fire_ring = true
+fire_threshold = 0.6
+is_aim_stick = true
+
+[node name="ActionCluster" type="Control" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -340.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="CrouchSlideBtn" type="Control" parent="RootControl/ActionCluster"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 98.0
+offset_right = 122.0
+offset_bottom = 172.0
+script = ExtResource("3_btn")
+label_text = "JONGKOK"
+icon_type = 8
+radius = 28.0
+
+[node name="JumpBtn" type="Control" parent="RootControl/ActionCluster"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 178.0
+offset_right = 82.0
+offset_bottom = 252.0
+script = ExtResource("3_btn")
+label_text = "LONCAT"
+icon_type = 7
+radius = 28.0
+
+[node name="ReloadBtn" type="Control" parent="RootControl/ActionCluster"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 32.0
+offset_right = 196.0
+offset_bottom = 104.0
+script = ExtResource("3_btn")
+label_text = "RELOAD"
+icon_type = 1
+radius = 27.0
+
+[node name="FlashlightBtn" type="Control" parent="RootControl/ActionCluster"]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 18.0
+offset_right = 286.0
+offset_bottom = 88.0
+script = ExtResource("3_btn")
+label_text = "SENTER"
+icon_type = 2
+radius = 26.0
+
+[node name="CameraButtons" type="Control" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 10.0
+offset_right = -78.0
+offset_bottom = 76.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="ResetCamBtn" type="Control" parent="RootControl/CameraButtons"]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 52.0
+offset_bottom = 60.0
+script = ExtResource("3_btn")
+label_text = "0"
+icon_type = 6
+radius = 16.0
+
+[node name="RotateLeftBtn" type="Control" parent="RootControl/CameraButtons"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 2.0
+offset_right = 112.0
+offset_bottom = 64.0
+script = ExtResource("3_btn")
+label_text = "45"
+icon_type = 4
+radius = 19.0
+
+[node name="RotateRightBtn" type="Control" parent="RootControl/CameraButtons"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 2.0
+offset_right = 170.0
+offset_bottom = 64.0
+script = ExtResource("3_btn")
+label_text = "45"
+icon_type = 5
+radius = 19.0
+
+[node name="PauseBtn" type="Control" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -74.0
+offset_top = 12.0
+offset_right = -14.0
+offset_bottom = 74.0
+grow_horizontal = 0
+script = ExtResource("3_btn")
+label_text = "JEDA"
+icon_type = 3
+radius = 21.0

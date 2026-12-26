@@ -1,0 +1,358 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://ui/MinimalHUD.gd" id="1_hud"]
+
+[sub_resource type="Shader" id="Shader_DmgVignette"]
+code = "shader_type canvas_item;
+uniform float flash_intensity : hint_range(0.0, 1.0) = 0.0;
+uniform float pulse_intensity : hint_range(0.0, 1.0) = 0.0;
+void fragment() {
+	vec2 d = UV - vec2(0.5);
+	float dist = length(d * vec2(1.0, 1.15));
+	float edge = smoothstep(0.32, 0.78, dist);
+	float combined = clamp(max(flash_intensity, pulse_intensity), 0.0, 1.0);
+	COLOR = vec4(0.88, 0.08, 0.08, edge * combined * 0.65);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Mat_DmgVignette"]
+shader = SubResource("Shader_DmgVignette")
+shader_parameter/flash_intensity = 0.0
+shader_parameter/pulse_intensity = 0.0
+
+[sub_resource type="StyleBoxFlat" id="Style_PanelBg"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.05, 0.07, 0.06, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.32, 0.26, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_BarBg"]
+bg_color = Color(0.11, 0.13, 0.12, 0.95)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="Style_HPFill"]
+bg_color = Color(0.32, 0.78, 0.42, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="Style_StmFill"]
+bg_color = Color(0.36, 0.72, 0.92, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="Style_BannerBg"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.05, 0.07, 0.06, 0.86)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75, 0.62, 0.3, 0.88)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="MinimalHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="DamageVignette" type="ColorRect" parent="."]
+material = SubResource("Mat_DmgVignette")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Panel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(346, 0)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 356.0
+offset_bottom = 94.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_PanelBg")
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="TopRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HPLabel" type="Label" parent="Panel/VBox/TopRow"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.95, 0.89, 1)
+theme_override_font_sizes/font_size = 11
+text = "HP 100/100"
+
+[node name="HPBar" type="ProgressBar" parent="Panel/VBox/TopRow"]
+custom_minimum_size = Vector2(102, 9)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_BarBg")
+theme_override_styles/fill = SubResource("Style_HPFill")
+value = 100.0
+show_percentage = false
+
+[node name="AmmoLabel" type="Label" parent="Panel/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.97, 0.92, 1)
+theme_override_font_sizes/font_size = 11
+text = "PELURU: 6/6 (18)"
+horizontal_alignment = 2
+
+[node name="MidRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="StaminaLabel" type="Label" parent="Panel/VBox/MidRow"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.89, 0.96, 1)
+theme_override_font_sizes/font_size = 11
+text = "STM 100%"
+
+[node name="StaminaBar" type="ProgressBar" parent="Panel/VBox/MidRow"]
+custom_minimum_size = Vector2(102, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_BarBg")
+theme_override_styles/fill = SubResource("Style_StmFill")
+value = 100.0
+show_percentage = false
+
+[node name="EnvLabel" type="Label" parent="Panel/VBox/MidRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.84, 0.88, 0.82, 1)
+theme_override_font_sizes/font_size = 10
+text = "[F] Senter: ON | [L] Sore Cerah"
+horizontal_alignment = 2
+
+[node name="WaveRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="WaveLabel" type="Label" parent="Panel/VBox/WaveRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.84, 0.42, 1)
+theme_override_font_sizes/font_size = 11
+text = "GELOMBANG 1/3"
+
+[node name="TrainingLabel" type="Label" parent="Panel/VBox/WaveRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 11
+text = "MODE TRAINING"
+
+[node name="EnemyLabel" type="Label" parent="Panel/VBox/WaveRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.56, 0.48, 1)
+theme_override_font_sizes/font_size = 11
+text = "MUSUH: 0"
+
+[node name="KillsLabel" type="Label" parent="Panel/VBox/WaveRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 11
+text = "ELIMINASI: 0"
+horizontal_alignment = 2
+
+[node name="ControlsLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.72, 0.67, 1)
+theme_override_font_sizes/font_size = 10
+text = "WASD Gerak | Left Ctrl Jongkok/Roll | Space Loncat | Klik Tembak | R Reload"
+
+[node name="WaveBanner" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -190.0
+offset_top = 14.0
+offset_right = 190.0
+offset_bottom = 54.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_BannerBg")
+
+[node name="BannerLabel" type="Label" parent="WaveBanner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.68, 1)
+theme_override_font_sizes/font_size = 16
+text = "GELOMBANG 1"
+horizontal_alignment = 1
+
+[node name="CameraToast" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 60.0
+offset_right = 160.0
+offset_bottom = 82.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.9, 0.82, 0.92)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "KAMERA: EthrA Combat"
+horizontal_alignment = 1
+
+[node name="TurntableDebugPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -310.0
+offset_top = 86.0
+offset_right = 310.0
+offset_bottom = 114.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_BannerBg")
+
+[node name="DebugLabel" type="Label" parent="TurntableDebugPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 14
+text = "RIG: 16-DIR | Sudut: 0.0° | Sektor: S | frame_idx: 0 | flip_h: false"
+horizontal_alignment = 1
+
+[node name="TrainingHintBar" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -34.0
+offset_right = 460.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_PanelBg")
+
+[node name="HintLabel" type="Label" parent="TrainingHintBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 0.88, 0.95)
+theme_override_font_sizes/font_size = 10
+text = "Space: Loncat | Ctrl: Jongkok/Roll | R: Reload | Z: Zoom | F1: Slow | F2: Sendi | F3/L: Cuaca | F4: Putar | F5: Rig [16-DIR] | F6: Step [60FPS] | F9: Keluar"
+horizontal_alignment = 1
+
+[node name="EndOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.05, 0.04, 0.78)
+
+[node name="Center" type="CenterContainer" parent="EndOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="EndOverlay/Center"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_PanelBg")
+
+[node name="VBox" type="VBoxContainer" parent="EndOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="EndOverlay/Center/Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "GUGUR DI HUTAN"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="EndOverlay/Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.9, 0.86, 1)
+theme_override_font_sizes/font_size = 14
+text = "Total Eliminasi: 0"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="EndOverlay/Center/Card/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="RetryButton" type="Button" parent="EndOverlay/Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(140, 38)
+layout_mode = 2
+text = "Main Lagi"
+
+[node name="EndlessButton" type="Button" parent="EndOverlay/Center/Card/VBox/Buttons"]
+visible = false
+custom_minimum_size = Vector2(150, 38)
+layout_mode = 2
+text = "Lanjut Endless"
+
+[node name="MenuButton" type="Button" parent="EndOverlay/Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(140, 38)
+layout_mode = 2
+text = "MENU UTAMA"

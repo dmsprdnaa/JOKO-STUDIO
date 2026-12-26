@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/EnemyData.gd" id="1_edata"]
+
+[resource]
+script = ExtResource("1_edata")
+id = &"runner"
+display_name = "Runner"
+max_hp = 25
+move_speed = 4.6
+attack_damage = 9
+attack_range = 1.25
+windup_duration = 0.3
+attack_cooldown = 0.9
+sprite_scale = 0.96
+collision_radius = 0.36
+hurtbox_radius = 0.78
+hurtbox_height = 1.85
+knockback_resistance = 0.0
+drop_chance = 0.28
+is_brute = false
+body_tint = Color(1, 1, 1, 1)
+eye_hdr_color = Color(3.8, 0.24, 0.2, 1)

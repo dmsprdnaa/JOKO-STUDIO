@@ -1,0 +1,100 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/PauseMenu.gd" id="1_pause"]
+[ext_resource type="PackedScene" path="res://ui/SettingsPanel.tscn" id="2_set"]
+
+[sub_resource type="StyleBoxFlat" id="Style_PauseCard"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.05, 0.07, 0.06, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.38, 0.3, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="PauseMenu" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pause")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.04, 0.03, 0.72)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseCard" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_PauseCard")
+
+[node name="VBox" type="VBoxContainer" parent="Center/PauseCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/PauseCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.48, 1)
+theme_override_font_sizes/font_size = 22
+text = "JEDA"
+horizontal_alignment = 1
+
+[node name="Sep" type="HSeparator" parent="Center/PauseCard/VBox"]
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Center/PauseCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResumeButton" type="Button" parent="Center/PauseCard/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "LANJUTKAN"
+
+[node name="TrainingButton" type="Button" parent="Center/PauseCard/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "MODE TRAINING"
+
+[node name="SettingsButton" type="Button" parent="Center/PauseCard/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "PENGATURAN"
+
+[node name="RestartButton" type="Button" parent="Center/PauseCard/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "ULANGI"
+
+[node name="MenuButton" type="Button" parent="Center/PauseCard/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "MENU UTAMA"
+
+[node name="SettingsPanel" parent="Center" instance=ExtResource("2_set")]
+visible = false
+layout_mode = 2

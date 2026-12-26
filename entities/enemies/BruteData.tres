@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/EnemyData.gd" id="1_edata"]
+
+[resource]
+script = ExtResource("1_edata")
+id = &"brute"
+display_name = "Brute"
+max_hp = 96
+move_speed = 2.7
+attack_damage = 22
+attack_range = 1.55
+windup_duration = 0.45
+attack_cooldown = 1.2
+sprite_scale = 1.38
+collision_radius = 0.48
+hurtbox_radius = 1.15
+hurtbox_height = 2.4
+knockback_resistance = 0.48
+drop_chance = 0.55
+is_brute = true
+body_tint = Color(1, 1, 1, 1)
+eye_hdr_color = Color(4.2, 0.3, 0.16, 1)

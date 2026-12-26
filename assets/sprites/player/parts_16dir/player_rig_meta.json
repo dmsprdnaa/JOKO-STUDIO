@@ -1,0 +1,1058 @@
+{
+  "schema_version": "16dir_modular_v1",
+  "sector_count": 16,
+  "sector_step_deg": 22.5,
+  "hysteresis_deg": 4.0,
+  "pixel_size": {
+    "modular": 0.017,
+    "head": 0.0158,
+    "weapon": 0.0155
+  },
+  "sprite_offsets_px": {
+    "head": [
+      0.0,
+      14.0
+    ],
+    "torso": [
+      0.0,
+      15.5
+    ],
+    "backpack": [
+      0.0,
+      -8.0
+    ],
+    "pelvis": [
+      0.0,
+      -4.0
+    ],
+    "weapon": [
+      0.0,
+      4.0
+    ]
+  },
+  "weapon_meta": {
+    "cell_size_px": [
+      44,
+      24
+    ],
+    "0": {
+      "label": "S",
+      "grip_px": [
+        22.0,
+        15.5
+      ],
+      "grip_off_px": [
+        0.0,
+        3.5
+      ],
+      "muzzle_px": [
+        22.5,
+        7.5
+      ],
+      "cylinder_px": [
+        22.5,
+        8.5
+      ],
+      "flashlight_px": [
+        22.5,
+        10.0
+      ],
+      "muzzle_m": [
+        0.0077,
+        0.124
+      ],
+      "cylinder_m": [
+        0.0077,
+        0.1085
+      ],
+      "flashlight_m": [
+        0.0077,
+        0.0852
+      ]
+    },
+    "1": {
+      "label": "SSE",
+      "grip_px": [
+        22.0,
+        15.2
+      ],
+      "grip_off_px": [
+        0.0,
+        3.2
+      ],
+      "muzzle_px": [
+        30.3,
+        8.0
+      ],
+      "cylinder_px": [
+        25.2,
+        9.0
+      ],
+      "flashlight_px": [
+        27.7,
+        10.2
+      ],
+      "muzzle_m": [
+        0.1287,
+        0.1116
+      ],
+      "cylinder_m": [
+        0.0496,
+        0.0961
+      ],
+      "flashlight_m": [
+        0.0883,
+        0.0775
+      ]
+    },
+    "2": {
+      "label": "SE",
+      "grip_px": [
+        22.0,
+        15.2
+      ],
+      "grip_off_px": [
+        0.0,
+        3.2
+      ],
+      "muzzle_px": [
+        38.3,
+        8.0
+      ],
+      "cylinder_px": [
+        28.0,
+        9.0
+      ],
+      "flashlight_px": [
+        35.0,
+        9.6
+      ],
+      "muzzle_m": [
+        0.2526,
+        0.1116
+      ],
+      "cylinder_m": [
+        0.093,
+        0.0961
+      ],
+      "flashlight_m": [
+        0.2015,
+        0.0868
+      ]
+    },
+    "3": {
+      "label": "ESE",
+      "grip_px": [
+        22.0,
+        15.2
+      ],
+      "grip_off_px": [
+        0.0,
+        3.2
+      ],
+      "muzzle_px": [
+        39.3,
+        7.5
+      ],
+      "cylinder_px": [
+        28.0,
+        8.5
+      ],
+      "flashlight_px": [
+        35.7,
+        9.7
+      ],
+      "muzzle_m": [
+        0.2681,
+        0.1193
+      ],
+      "cylinder_m": [
+        0.093,
+        0.1038
+      ],
+      "flashlight_m": [
+        0.2124,
+        0.0852
+      ]
+    },
+    "4": {
+      "label": "E",
+      "grip_px": [
+        21.0,
+        15.2
+      ],
+      "grip_off_px": [
+        1.0,
+        3.2
+      ],
+      "muzzle_px": [
+        40.3,
+        7.5
+      ],
+      "cylinder_px": [
+        27.0,
+        8.5
+      ],
+      "flashlight_px": [
+        36.7,
+        9.7
+      ],
+      "muzzle_m": [
+        0.2991,
+        0.1193
+      ],
+      "cylinder_m": [
+        0.093,
+        0.1038
+      ],
+      "flashlight_m": [
+        0.2434,
+        0.0852
+      ]
+    },
+    "5": {
+      "label": "ENE",
+      "grip_px": [
+        22.0,
+        15.2
+      ],
+      "grip_off_px": [
+        0.0,
+        3.2
+      ],
+      "muzzle_px": [
+        38.3,
+        7.5
+      ],
+      "cylinder_px": [
+        28.0,
+        8.5
+      ],
+      "flashlight_px": [
+        34.7,
+        9.7
+      ],
+      "muzzle_m": [
+        0.2526,
+        0.1193
+      ],
+      "cylinder_m": [
+        0.093,
+        0.1038
+      ],
+      "flashlight_m": [
+        0.1969,
+        0.0852
+      ]
+    },
+    "6": {
+      "label": "NE",
+      "grip_px": [
+        22.0,
+        15.2
+      ],
+      "grip_off_px": [
+        0.0,
+        3.2
+      ],
+      "muzzle_px": [
+        37.3,
+        9.0
+      ],
+      "cylinder_px": [
+        28.0,
+        10.0
+      ],
+      "flashlight_px": [
+        33.5,
+        11.2
+      ],
+      "muzzle_m": [
+        0.2371,
+        0.0961
+      ],
+      "cylinder_m": [
+        0.093,
+        0.0806
+      ],
+      "flashlight_m": [
+        0.1782,
+        0.062
+      ]
+    },
+    "7": {
+      "label": "NNE",
+      "grip_px": [
+        21.5,
+        15.5
+      ],
+      "grip_off_px": [
+        0.5,
+        3.5
+      ],
+      "muzzle_px": [
+        29.3,
+        9.0
+      ],
+      "cylinder_px": [
+        24.7,
+        10.0
+      ],
+      "flashlight_px": [
+        26.7,
+        11.2
+      ],
+      "muzzle_m": [
+        0.1209,
+        0.1008
+      ],
+      "cylinder_m": [
+        0.0496,
+        0.0852
+      ],
+      "flashlight_m": [
+        0.0806,
+        0.0667
+      ]
+    },
+    "8": {
+      "label": "N",
+      "grip_px": [
+        23.0,
+        15.2
+      ],
+      "grip_off_px": [
+        -1.0,
+        3.2
+      ],
+      "muzzle_px": [
+        22.5,
+        6.0
+      ],
+      "cylinder_px": [
+        22.5,
+        8.5
+      ],
+      "flashlight_px": [
+        22.5,
+        9.0
+      ],
+      "muzzle_m": [
+        -0.0077,
+        0.1426
+      ],
+      "cylinder_m": [
+        -0.0077,
+        0.1038
+      ],
+      "flashlight_m": [
+        -0.0077,
+        0.0961
+      ]
+    }
+  },
+  "angles": {
+    "0": {
+      "label": "S",
+      "angle_deg": 0.0,
+      "limb_weapon_col_5": 0,
+      "keep_far_arm": true,
+      "sse_blend_s_to_se": 0.0,
+      "ene_forearm_foreshorten_x": 1.0,
+      "weapon_inward_pull_m": 0.0,
+      "arm_anchor": {
+        "x": 0.0,
+        "y": 0.444,
+        "z": -0.005
+      },
+      "torso_anchor_m": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "head_anchor_m": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "backpack_anchor_m": [
+        -0.0,
+        0.365,
+        -0.11
+      ],
+      "pelvis_anchor_m": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "shoulder_l_m": [
+        0.138,
+        0.444,
+        -0.005
+      ],
+      "shoulder_r_m": [
+        -0.138,
+        0.444,
+        -0.005
+      ],
+      "hip_l_m": [
+        0.105,
+        0.0,
+        -0.0
+      ],
+      "hip_r_m": [
+        -0.105,
+        0.0,
+        0.0
+      ],
+      "hip_half_w_m": 0.105,
+      "depths": {
+        "backpack": 0.12,
+        "legs": 0.022,
+        "pelvis": 0.01,
+        "torso": 0.0,
+        "head": -0.045,
+        "upper_arms": -0.055,
+        "forearm_far": -0.072,
+        "weapon": -0.088,
+        "forearm_near": -0.096
+      },
+      "depth_order": [
+        "backpack",
+        "legs",
+        "pelvis",
+        "torso",
+        "head",
+        "upper_arms",
+        "forearm_far",
+        "weapon",
+        "forearm_near"
+      ]
+    },
+    "1": {
+      "label": "SSE",
+      "angle_deg": 22.5,
+      "limb_weapon_col_5": 1,
+      "keep_far_arm": true,
+      "sse_blend_s_to_se": 0.5,
+      "ene_forearm_foreshorten_x": 1.0,
+      "weapon_inward_pull_m": 0.0,
+      "arm_anchor": {
+        "x": 0.0,
+        "y": 0.444,
+        "z": -0.005
+      },
+      "torso_anchor_m": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "head_anchor_m": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "backpack_anchor_m": [
+        -0.0574,
+        0.3746,
+        -0.1386
+      ],
+      "pelvis_anchor_m": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "shoulder_l_m": [
+        0.1256,
+        0.444,
+        -0.0574
+      ],
+      "shoulder_r_m": [
+        -0.1294,
+        0.444,
+        0.0482
+      ],
+      "hip_l_m": [
+        0.1109,
+        0.0,
+        -0.0459
+      ],
+      "hip_r_m": [
+        -0.1109,
+        0.0,
+        0.0459
+      ],
+      "hip_half_w_m": 0.12,
+      "depths": {
+        "legs_far": 0.075,
+        "backpack": 0.055,
+        "pelvis": 0.024,
+        "legs_near": 0.008,
+        "torso": 0.0,
+        "head": -0.045,
+        "upper_arm": -0.056,
+        "forearm_far": -0.07,
+        "weapon": -0.082,
+        "forearm_near": -0.09
+      },
+      "depth_order": [
+        "legs_far",
+        "backpack",
+        "pelvis",
+        "legs_near",
+        "torso",
+        "head",
+        "upper_arm",
+        "forearm_far",
+        "weapon",
+        "forearm_near"
+      ]
+    },
+    "2": {
+      "label": "SE",
+      "angle_deg": 45.0,
+      "limb_weapon_col_5": 1,
+      "keep_far_arm": false,
+      "sse_blend_s_to_se": 1.0,
+      "ene_forearm_foreshorten_x": 1.0,
+      "weapon_inward_pull_m": 0.0,
+      "arm_anchor": {
+        "x": 0.0,
+        "y": 0.444,
+        "z": -0.005
+      },
+      "torso_anchor_m": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "head_anchor_m": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "backpack_anchor_m": [
+        -0.1273,
+        0.3827,
+        -0.1273
+      ],
+      "pelvis_anchor_m": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "shoulder_l_m": [
+        0.094,
+        0.444,
+        -0.1011
+      ],
+      "shoulder_r_m": [
+        -0.1011,
+        0.444,
+        0.094
+      ],
+      "hip_l_m": [
+        0.0672,
+        0.0,
+        -0.0672
+      ],
+      "hip_r_m": [
+        -0.0672,
+        0.0,
+        0.0672
+      ],
+      "hip_half_w_m": 0.095,
+      "depths": {
+        "legs_far": 0.075,
+        "backpack": 0.045,
+        "pelvis": 0.024,
+        "legs_near": 0.008,
+        "torso": 0.0,
+        "head": -0.045,
+        "upper_arm": -0.056,
+        "forearm_far": -0.07,
+        "weapon": -0.082,
+        "forearm_near": -0.09
+      },
+      "depth_order": [
+        "legs_far",
+        "backpack",
+        "pelvis",
+        "legs_near",
+        "torso",
+        "head",
+        "upper_arm",
+        "forearm_far",
+        "weapon",
+        "forearm_near"
+      ]
+    },
+    "3": {
+      "label": "ESE",
+      "angle_deg": 67.5,
+      "limb_weapon_col_5": 2,
+      "keep_far_arm": false,
+      "sse_blend_s_to_se": 0.0,
+      "ene_forearm_foreshorten_x": 1.0,
+      "weapon_inward_pull_m": 0.022,
+      "arm_anchor": {
+        "x": 0.0,
+        "y": 0.444,
+        "z": -0.005
+      },
+      "torso_anchor_m": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "head_anchor_m": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "backpack_anchor_m": [
+        -0.1497,
+        0.3881,
+        -0.062
+      ],
+      "pelvis_anchor_m": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "shoulder_l_m": [
+        0.0482,
+        0.444,
+        -0.1294
+      ],
+      "shoulder_r_m": [
+        -0.0574,
+        0.444,
+        0.1256
+      ],
+      "hip_l_m": [
+        0.0337,
+        0.0,
+        -0.0813
+      ],
+      "hip_r_m": [
+        -0.0337,
+        0.0,
+        0.0813
+      ],
+      "hip_half_w_m": 0.088,
+      "depths": {
+        "legs_far": 0.075,
+        "backpack": 0.045,
+        "pelvis": 0.024,
+        "legs_near": 0.008,
+        "torso": 0.0,
+        "head": -0.045,
+        "upper_arm": -0.056,
+        "weapon": -0.078,
+        "forearm_near": -0.086
+      },
+      "depth_order": [
+        "legs_far",
+        "backpack",
+        "pelvis",
+        "legs_near",
+        "torso",
+        "head",
+        "upper_arm",
+        "weapon",
+        "forearm_near"
+      ]
+    },
+    "4": {
+      "label": "E",
+      "angle_deg": 90.0,
+      "limb_weapon_col_5": 2,
+      "keep_far_arm": false,
+      "sse_blend_s_to_se": 0.0,
+      "ene_forearm_foreshorten_x": 1.0,
+      "weapon_inward_pull_m": 0.0,
+      "arm_anchor": {
+        "x": 0.0,
+        "y": 0.444,
+        "z": -0.005
+      },
+      "torso_anchor_m": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "head_anchor_m": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "backpack_anchor_m": [
+        -0.171,
+        0.39,
+        -0.0
+      ],
+      "pelvis_anchor_m": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "shoulder_l_m": [
+        -0.005,
+        0.444,
+        -0.138
+      ],
+      "shoulder_r_m": [
+        -0.005,
+        0.444,
+        0.138
+      ],
+      "hip_l_m": [
+        0.0,
+        0.0,
+        -0.082
+      ],
+      "hip_r_m": [
+        -0.0,
+        0.0,
+        0.082
+      ],
+      "hip_half_w_m": 0.082,
+      "depths": {
+        "legs_far": 0.075,
+        "backpack": 0.045,
+        "pelvis": 0.024,
+        "legs_near": 0.008,
+        "torso": 0.0,
+        "head": -0.045,
+        "upper_arm": -0.056,
+        "weapon": -0.078,
+        "forearm_near": -0.086
+      },
+      "depth_order": [
+        "legs_far",
+        "backpack",
+        "pelvis",
+        "legs_near",
+        "torso",
+        "head",
+        "upper_arm",
+        "weapon",
+        "forearm_near"
+      ]
+    },
+    "5": {
+      "label": "ENE",
+      "angle_deg": 112.5,
+      "limb_weapon_col_5": 2,
+      "keep_far_arm": false,
+      "sse_blend_s_to_se": 0.0,
+      "ene_forearm_foreshorten_x": 0.78,
+      "weapon_inward_pull_m": 0.055,
+      "arm_anchor": {
+        "x": 0.0,
+        "y": 0.444,
+        "z": -0.005
+      },
+      "torso_anchor_m": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "head_anchor_m": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "backpack_anchor_m": [
+        -0.1497,
+        0.3881,
+        0.062
+      ],
+      "pelvis_anchor_m": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "shoulder_l_m": [
+        -0.0515,
+        0.444,
+        -0.1113
+      ],
+      "shoulder_r_m": [
+        0.0423,
+        0.444,
+        0.1151
+      ],
+      "hip_l_m": [
+        -0.0337,
+        0.0,
+        -0.0813
+      ],
+      "hip_r_m": [
+        0.0337,
+        0.0,
+        0.0813
+      ],
+      "hip_half_w_m": 0.088,
+      "depths": {
+        "legs_far": 0.075,
+        "arm_far": 0.065,
+        "pelvis": 0.024,
+        "legs_near": 0.008,
+        "torso": 0.0,
+        "backpack": -0.022,
+        "upper_arm": -0.042,
+        "weapon": -0.058,
+        "forearm_near": -0.068,
+        "head": -0.08
+      },
+      "depth_order": [
+        "legs_far",
+        "arm_far",
+        "pelvis",
+        "legs_near",
+        "torso",
+        "backpack",
+        "upper_arm",
+        "weapon",
+        "forearm_near",
+        "head"
+      ]
+    },
+    "6": {
+      "label": "NE",
+      "angle_deg": 135.0,
+      "limb_weapon_col_5": 3,
+      "keep_far_arm": false,
+      "sse_blend_s_to_se": 0.0,
+      "ene_forearm_foreshorten_x": 0.9,
+      "weapon_inward_pull_m": 0.0,
+      "arm_anchor": {
+        "x": -0.0255,
+        "y": 0.432,
+        "z": -0.0152
+      },
+      "torso_anchor_m": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "head_anchor_m": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "backpack_anchor_m": [
+        -0.1273,
+        0.3827,
+        0.1273
+      ],
+      "pelvis_anchor_m": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "shoulder_l_m": [
+        -0.082,
+        0.432,
+        -0.0606
+      ],
+      "shoulder_r_m": [
+        0.0606,
+        0.432,
+        0.082
+      ],
+      "hip_l_m": [
+        -0.0679,
+        0.0,
+        -0.0679
+      ],
+      "hip_r_m": [
+        0.0679,
+        0.0,
+        0.0679
+      ],
+      "hip_half_w_m": 0.096,
+      "depths": {
+        "arm_far": 0.085,
+        "legs_far": 0.075,
+        "weapon": 0.065,
+        "upper_arm": 0.058,
+        "forearm_near": 0.048,
+        "pelvis": 0.024,
+        "legs_near": 0.008,
+        "torso": 0.0,
+        "backpack": -0.07,
+        "head": -0.085
+      },
+      "depth_order": [
+        "arm_far",
+        "legs_far",
+        "weapon",
+        "upper_arm",
+        "forearm_near",
+        "pelvis",
+        "legs_near",
+        "torso",
+        "backpack",
+        "head"
+      ]
+    },
+    "7": {
+      "label": "NNE",
+      "angle_deg": 157.5,
+      "limb_weapon_col_5": 3,
+      "keep_far_arm": true,
+      "sse_blend_s_to_se": 0.0,
+      "ene_forearm_foreshorten_x": 1.0,
+      "weapon_inward_pull_m": 0.0,
+      "arm_anchor": {
+        "x": 0.0,
+        "y": 0.424,
+        "z": -0.022
+      },
+      "torso_anchor_m": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "head_anchor_m": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "backpack_anchor_m": [
+        -0.0574,
+        0.3746,
+        0.1386
+      ],
+      "pelvis_anchor_m": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "shoulder_l_m": [
+        -0.099,
+        0.424,
+        -0.0172
+      ],
+      "shoulder_r_m": [
+        0.0821,
+        0.424,
+        0.0578
+      ],
+      "hip_l_m": [
+        -0.0998,
+        0.0,
+        -0.0413
+      ],
+      "hip_r_m": [
+        0.0998,
+        0.0,
+        0.0413
+      ],
+      "hip_half_w_m": 0.108,
+      "depths": {
+        "weapon": 0.095,
+        "upper_arm": 0.078,
+        "forearm_near": 0.072,
+        "arm_far": 0.082,
+        "legs_far": 0.025,
+        "pelvis": 0.018,
+        "legs_near": 0.012,
+        "torso": 0.0,
+        "backpack": -0.07,
+        "head": -0.085
+      },
+      "depth_order": [
+        "weapon",
+        "arm_far",
+        "upper_arm",
+        "forearm_near",
+        "legs_far",
+        "pelvis",
+        "legs_near",
+        "torso",
+        "backpack",
+        "head"
+      ]
+    },
+    "8": {
+      "label": "N",
+      "angle_deg": 180.0,
+      "limb_weapon_col_5": 4,
+      "keep_far_arm": true,
+      "sse_blend_s_to_se": 0.0,
+      "ene_forearm_foreshorten_x": 1.0,
+      "weapon_inward_pull_m": 0.0,
+      "arm_anchor": {
+        "x": 0.0,
+        "y": 0.424,
+        "z": -0.022
+      },
+      "torso_anchor_m": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "head_anchor_m": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "backpack_anchor_m": [
+        -0.0,
+        0.365,
+        0.11
+      ],
+      "pelvis_anchor_m": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "shoulder_l_m": [
+        -0.098,
+        0.424,
+        0.022
+      ],
+      "shoulder_r_m": [
+        0.098,
+        0.424,
+        0.022
+      ],
+      "hip_l_m": [
+        -0.105,
+        0.0,
+        -0.0
+      ],
+      "hip_r_m": [
+        0.105,
+        0.0,
+        0.0
+      ],
+      "hip_half_w_m": 0.105,
+      "depths": {
+        "weapon": 0.105,
+        "upper_arm": 0.088,
+        "forearm_near": 0.088,
+        "arm_far": 0.088,
+        "legs_far": 0.025,
+        "pelvis": 0.012,
+        "legs_near": 0.015,
+        "torso": 0.0,
+        "backpack": -0.07,
+        "head": -0.085
+      },
+      "depth_order": [
+        "weapon",
+        "arms",
+        "legs",
+        "pelvis",
+        "torso",
+        "backpack",
+        "head"
+      ]
+    }
+  }
+}

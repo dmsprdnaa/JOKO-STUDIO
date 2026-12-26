@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WaveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/arena/WaveData.gd" id="1_wave"]
+
+[resource]
+script = ExtResource("1_wave")
+wave_number = 3
+wave_title = "Gelombang 3"
+atmosphere_preset = 2
+runner_count = 8
+brute_count = 4
+spawn_interval = 1.0
+max_concurrent = 8

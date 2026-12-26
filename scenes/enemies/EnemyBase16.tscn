@@ -1,0 +1,184 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_base_16.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_hitbox.gd" id="2_hitbox"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_phys"]
+radius = 0.98
+height = 1.95
+
+[sub_resource type="Shader" id="Shader_Shadow"]
+code = "shader_type spatial;
+render_mode unshaded, depth_draw_never, cull_disabled;
+uniform float shadow_alpha : hint_range(0.0, 1.0) = 0.42;
+void fragment() {
+	vec2 uv = UV * 2.0 - 1.0;
+	float r = length(uv);
+	ALBEDO = vec3(0.03, 0.02, 0.03);
+	ALPHA = smoothstep(1.0, 0.24, r) * shadow_alpha;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Mat_Shadow"]
+shader = SubResource("Shader_Shadow")
+shader_parameter/shadow_alpha = 0.42
+
+[sub_resource type="QuadMesh" id="Mesh_Shadow"]
+material = SubResource("Mat_Shadow")
+size = Vector2(1.0, 1.0)
+orientation = 1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_head"]
+radius = 0.32
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.56
+height = 1.65
+
+[node name="EnemyBase16" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 97
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.975, 0)
+shape = SubResource("CapsuleShape3D_phys")
+
+[node name="GroundShadow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.014, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_Shadow")
+
+[node name="RigRoot" type="Node3D" parent="."]
+
+[node name="LegsSprite" type="Sprite3D" parent="RigRoot"]
+visible = false
+pixel_size = 0.017
+texture_filter = 0
+cast_shadow = 0
+hframes = 9
+
+[node name="PelvisSprite" type="Sprite3D" parent="RigRoot"]
+visible = false
+pixel_size = 0.017
+texture_filter = 0
+cast_shadow = 0
+hframes = 9
+
+[node name="ArmsSprite" type="Sprite3D" parent="RigRoot"]
+visible = false
+pixel_size = 0.017
+texture_filter = 0
+cast_shadow = 0
+hframes = 9
+
+[node name="TorsoPivot" type="Node3D" parent="RigRoot"]
+position = Vector3(0, 0.90, 0)
+
+[node name="TorsoSprite" type="Sprite3D" parent="RigRoot/TorsoPivot"]
+pixel_size = 0.017
+texture_filter = 0
+cast_shadow = 0
+hframes = 9
+
+[node name="NeckPivot" type="Node3D" parent="RigRoot/TorsoPivot"]
+position = Vector3(0.75, -0.14, 0)
+
+[node name="HeadSprite" type="Sprite3D" parent="RigRoot/TorsoPivot/NeckPivot"]
+pixel_size = 0.017
+texture_filter = 0
+cast_shadow = 0
+hframes = 9
+
+[node name="HeadHitbox" type="Area3D" parent="RigRoot/TorsoPivot/NeckPivot/HeadSprite"]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hitbox")
+is_head = true
+damage_multiplier = 2.0
+
+[node name="HurtboxShape" type="CollisionShape3D" parent="RigRoot/TorsoPivot/NeckPivot/HeadSprite/HeadHitbox"]
+shape = SubResource("SphereShape3D_head")
+
+[node name="ShoulderPivot_L" type="Node3D" parent="RigRoot/TorsoPivot"]
+position = Vector3(0.36, -0.11, -0.32)
+
+[node name="UpperArmLSprite" type="Sprite3D" parent="RigRoot/TorsoPivot/ShoulderPivot_L"]
+pixel_size = 0.017
+texture_filter = 0
+cast_shadow = 0
+hframes = 9
+
+[node name="ElbowPivot_L" type="Node3D" parent="RigRoot/TorsoPivot/ShoulderPivot_L"]
+position = Vector3(0, -0.45, 0)
+
+[node name="ForearmLSprite" type="Sprite3D" parent="RigRoot/TorsoPivot/ShoulderPivot_L/ElbowPivot_L"]
+pixel_size = 0.017
+texture_filter = 0
+cast_shadow = 0
+hframes = 9
+
+[node name="ShoulderPivot_R" type="Node3D" parent="RigRoot/TorsoPivot"]
+position = Vector3(0.36, -0.11, 0.32)
+
+[node name="UpperArmRSprite" type="Sprite3D" parent="RigRoot/TorsoPivot/ShoulderPivot_R"]
+pixel_size = 0.017
+texture_filter = 0
+cast_shadow = 0
+hframes = 9
+
+[node name="ElbowPivot_R" type="Node3D" parent="RigRoot/TorsoPivot/ShoulderPivot_R"]
+position = Vector3(0, -0.45, 0)
+
+[node name="ForearmRSprite" type="Sprite3D" parent="RigRoot/TorsoPivot/ShoulderPivot_R/ElbowPivot_R"]
+pixel_size = 0.017
+texture_filter = 0
+cast_shadow = 0
+hframes = 9
+
+[node name="HipPivot_L" type="Node3D" parent="RigRoot/TorsoPivot"]
+position = Vector3(-0.52, -0.20, -0.24)
+
+[node name="ThighLSprite" type="Sprite3D" parent="RigRoot/TorsoPivot/HipPivot_L"]
+pixel_size = 0.017
+texture_filter = 0
+cast_shadow = 0
+hframes = 9
+
+[node name="KneePivot_L" type="Node3D" parent="RigRoot/TorsoPivot/HipPivot_L"]
+position = Vector3(0, -0.45, 0)
+
+[node name="ShinFootLSprite" type="Sprite3D" parent="RigRoot/TorsoPivot/HipPivot_L/KneePivot_L"]
+pixel_size = 0.017
+texture_filter = 0
+cast_shadow = 0
+hframes = 9
+
+[node name="HipPivot_R" type="Node3D" parent="RigRoot/TorsoPivot"]
+position = Vector3(-0.52, -0.20, 0.24)
+
+[node name="ThighRSprite" type="Sprite3D" parent="RigRoot/TorsoPivot/HipPivot_R"]
+pixel_size = 0.017
+texture_filter = 0
+cast_shadow = 0
+hframes = 9
+
+[node name="KneePivot_R" type="Node3D" parent="RigRoot/TorsoPivot/HipPivot_R"]
+position = Vector3(0, -0.45, 0)
+
+[node name="ShinFootRSprite" type="Sprite3D" parent="RigRoot/TorsoPivot/HipPivot_R/KneePivot_R"]
+pixel_size = 0.017
+texture_filter = 0
+cast_shadow = 0
+hframes = 9
+
+[node name="BodyHitbox" type="Area3D" parent="."]
+position = Vector3(0, 0.85, 0)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hitbox")
+
+[node name="HurtboxShape" type="CollisionShape3D" parent="BodyHitbox"]
+shape = SubResource("CapsuleShape3D_body")

@@ -1,0 +1,1042 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/area_0_greybox_controller.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://ui/CrosshairHUD.tscn" id="2_crosshair"]
+[ext_resource type="PackedScene" path="res://assets/models/area_0_c130_wreck/c130_fuselage_cargo.glb" id="3_fuselage"]
+[ext_resource type="PackedScene" path="res://assets/models/area_0_c130_wreck/c130_cockpit_nose.glb" id="4_cockpit"]
+[ext_resource type="PackedScene" path="res://assets/models/area_0_c130_wreck/c130_wing_high_broken.glb" id="5_wing"]
+[ext_resource type="PackedScene" path="res://assets/models/area_0_c130_wreck/c130_turboprop_engine_debris.glb" id="6_engine"]
+[ext_resource type="PackedScene" path="res://assets/models/area_0_c130_wreck/c130_prop_cargo_pallet.glb" id="7_pallet"]
+[ext_resource type="PackedScene" path="res://assets/models/area_0_c130_wreck/c130_prop_parachute_pack.glb" id="8_parachute"]
+[ext_resource type="PackedScene" path="res://assets/models/area_0_c130_wreck/c130_prop_wreck_debris.glb" id="9_debris"]
+[ext_resource type="PackedScene" path="res://assets/models/area_0_pickups/pickup_medkit_military.glb" id="10_medkit"]
+[ext_resource type="PackedScene" path="res://assets/models/area_0_pickups/pickup_ammo_box_military.glb" id="11_ammobox"]
+[ext_resource type="PackedScene" path="res://assets/models/area_0_pickups/pickup_revolver_military.glb" id="12_revolver"]
+[ext_resource type="PackedScene" path="res://assets/models/area_0_pickups/pickup_manifest_dossier.glb" id="13_manifest"]
+[ext_resource type="PackedScene" path="res://assets/models/env_tropical_jungle/jungle_crash_skid_trail.glb" id="14_skid_trail"]
+[ext_resource type="PackedScene" path="res://assets/models/env_tropical_jungle/jungle_tree_snapped_stump.glb" id="15_stump"]
+[ext_resource type="PackedScene" path="res://assets/models/env_tropical_jungle/jungle_fallen_log.glb" id="16_fallen_log"]
+[ext_resource type="PackedScene" path="res://assets/models/env_tropical_jungle/jungle_mossy_rock_a.glb" id="17_rock_a"]
+[ext_resource type="PackedScene" path="res://assets/models/env_tropical_jungle/jungle_mossy_rock_b.glb" id="18_rock_b"]
+[ext_resource type="PackedScene" path="res://assets/models/env_tropical_jungle/jungle_tree_tall_a.glb" id="19_tree_a"]
+[ext_resource type="PackedScene" path="res://assets/models/env_tropical_jungle/jungle_tree_tall_b.glb" id="20_tree_b"]
+[ext_resource type="PackedScene" path="res://assets/models/env_tropical_jungle/jungle_tree_palm_canopy.glb" id="21_palm"]
+[ext_resource type="Texture2D" path="res://assets/models/env_tropical_jungle/textures/jungle_mud_floor_albedo.png" id="22_mud_albedo"]
+[ext_resource type="Texture2D" path="res://assets/models/env_tropical_jungle/textures/jungle_mud_floor_roughness.png" id="23_mud_rough"]
+[ext_resource type="Texture2D" path="res://assets/models/env_tropical_jungle/textures/jungle_mud_floor_normal.png" id="24_mud_norm"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Area0Night"]
+sky_top_color = Color(0.024, 0.042, 0.088, 1)
+sky_horizon_color = Color(0.075, 0.115, 0.185, 1)
+sky_curve = 0.28
+ground_bottom_color = Color(0.024, 0.042, 0.075, 1)
+ground_horizon_color = Color(0.075, 0.115, 0.185, 1)
+ground_curve = 0.32
+sun_angle_max = 0.0
+use_debanding = false
+
+[sub_resource type="Sky" id="Sky_Area0Night"]
+sky_material = SubResource("SkyMat_Area0Night")
+
+[sub_resource type="Environment" id="Env_Area0Night"]
+background_mode = 2
+background_color = Color(0.032, 0.058, 0.105, 1)
+sky = SubResource("Sky_Area0Night")
+ambient_light_source = 2
+ambient_light_color = Color(0.11, 0.18, 0.3, 1)
+ambient_light_energy = 0.38
+tonemap_mode = 2
+tonemap_exposure = 1.05
+glow_enabled = true
+glow_intensity = 0.62
+glow_bloom = 0.05
+glow_hdr_threshold = 1.15
+fog_enabled = true
+fog_light_color = Color(0.115, 0.165, 0.225, 1)
+fog_density = 0.017
+fog_height = 2.6
+fog_height_density = 0.34
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.011
+volumetric_fog_albedo = Color(0.42, 0.56, 0.72, 1)
+volumetric_fog_emission = Color(0.018, 0.03, 0.055, 1)
+volumetric_fog_anisotropy = 0.52
+volumetric_fog_length = 68.0
+volumetric_fog_detail_spread = 2.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_JungleMudFloorPBR"]
+albedo_texture = ExtResource("22_mud_albedo")
+roughness_texture = ExtResource("23_mud_rough")
+normal_enabled = true
+normal_scale = 1.35
+normal_texture = ExtResource("24_mud_norm")
+uv1_scale = Vector3(0.18, 0.18, 0.18)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="Gradient" id="Grad_SoftCircle"]
+offsets = PackedFloat32Array(0, 0.35, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.78, 1, 1, 1, 0.24, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_SoftParticle"]
+gradient = SubResource("Grad_SoftCircle")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.02)
+
+[sub_resource type="Gradient" id="Grad_FireRamp"]
+offsets = PackedFloat32Array(0, 0.22, 0.65, 1)
+colors = PackedColorArray(1, 0.94, 0.64, 0.95, 1, 0.48, 0.12, 0.88, 0.82, 0.16, 0.04, 0.42, 0.2, 0.05, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="Tex_FireRamp"]
+gradient = SubResource("Grad_FireRamp")
+
+[sub_resource type="ParticleProcessMaterial" id="ProcMat_EngineFire"]
+emission_shape = 3
+emission_box_extents = Vector3(0.55, 0.14, 0.38)
+direction = Vector3(0, 1, 0)
+spread = 24.0
+initial_velocity_min = 1.4
+initial_velocity_max = 2.6
+gravity = Vector3(0, 1.8, 0)
+scale_min = 0.55
+scale_max = 1.15
+color_ramp = SubResource("Tex_FireRamp")
+
+[sub_resource type="StandardMaterial3D" id="Mat_ParticleAdditive"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("Tex_SoftParticle")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="Mesh_ParticleQuad"]
+size = Vector2(0.85, 0.85)
+
+[sub_resource type="Gradient" id="Grad_EmberRamp"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 0.9, 0.52, 1, 1, 0.46, 0.12, 0.9, 0.6, 0.12, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="Tex_EmberRamp"]
+gradient = SubResource("Grad_EmberRamp")
+
+[sub_resource type="ParticleProcessMaterial" id="ProcMat_EngineEmbers"]
+emission_shape = 3
+emission_box_extents = Vector3(0.65, 0.18, 0.45)
+direction = Vector3(0.15, 1, -0.1)
+spread = 38.0
+initial_velocity_min = 2.2
+initial_velocity_max = 4.2
+gravity = Vector3(0, -1.2, 0)
+scale_min = 0.07
+scale_max = 0.16
+color_ramp = SubResource("Tex_EmberRamp")
+
+[sub_resource type="QuadMesh" id="Mesh_EmberQuad"]
+size = Vector2(0.45, 0.45)
+
+[sub_resource type="Gradient" id="Grad_SmokeRamp"]
+offsets = PackedFloat32Array(0, 0.25, 0.72, 1)
+colors = PackedColorArray(0.08, 0.085, 0.095, 0, 0.1, 0.105, 0.115, 0.44, 0.09, 0.095, 0.105, 0.24, 0.07, 0.075, 0.085, 0)
+
+[sub_resource type="GradientTexture1D" id="Tex_SmokeRamp"]
+gradient = SubResource("Grad_SmokeRamp")
+
+[sub_resource type="ParticleProcessMaterial" id="ProcMat_EngineSmoke"]
+emission_shape = 3
+emission_box_extents = Vector3(0.48, 0.15, 0.4)
+direction = Vector3(0.18, 1, -0.12)
+spread = 22.0
+initial_velocity_min = 1.1
+initial_velocity_max = 2.0
+gravity = Vector3(0.15, 0.45, -0.1)
+scale_min = 1.1
+scale_max = 2.3
+color_ramp = SubResource("Tex_SmokeRamp")
+
+[sub_resource type="StandardMaterial3D" id="Mat_ParticleSmoke"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("Tex_SoftParticle")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="Mesh_SmokeQuad"]
+size = Vector2(1.2, 1.2)
+
+[sub_resource type="ParticleProcessMaterial" id="ProcMat_CableSparks"]
+emission_shape = 1
+emission_sphere_radius = 0.08
+direction = Vector3(0.4, -1, 0.2)
+spread = 58.0
+initial_velocity_min = 1.6
+initial_velocity_max = 3.2
+gravity = Vector3(0, -9.8, 0)
+scale_min = 0.05
+scale_max = 0.11
+color_ramp = SubResource("Tex_EmberRamp")
+
+[sub_resource type="Shader" id="Shader_InjuryVignette"]
+code = "shader_type canvas_item;
+uniform float intensity : hint_range(0.0, 1.0) = 0.65;
+uniform float pulse : hint_range(0.0, 1.0) = 0.5;
+uniform float blackout : hint_range(0.0, 1.0) = 0.0;
+void fragment() {
+	vec2 uv = UV * 2.0 - 1.0;
+	float dist = length(uv * vec2(0.85, 1.0));
+	float vig = smoothstep(0.42, 1.28, dist) * intensity * (0.72 + 0.28 * pulse);
+	vec3 red_tint = mix(vec3(0.10, 0.01, 0.01), vec3(0.48, 0.05, 0.05), smoothstep(0.65, 1.25, dist));
+	float alpha = clamp(vig + blackout, 0.0, 0.96);
+	vec3 col = mix(red_tint, vec3(0.02, 0.02, 0.03), clamp(blackout * 1.2, 0.0, 1.0));
+	COLOR = vec4(col, alpha);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Mat_InjuryVignette"]
+shader = SubResource("Shader_InjuryVignette")
+shader_parameter/intensity = 0.72
+shader_parameter/pulse = 0.5
+shader_parameter/blackout = 0.0
+
+[sub_resource type="BoxShape3D" id="Shape_BorderLong"]
+size = Vector3(26, 3.6, 1.2)
+
+[sub_resource type="BoxShape3D" id="Shape_BorderSide"]
+size = Vector3(1.2, 3.6, 22)
+
+[sub_resource type="BoxShape3D" id="Shape_BorderCorner"]
+size = Vector3(12, 3.6, 1.2)
+
+[sub_resource type="BoxShape3D" id="Shape_BorderTrailWall"]
+size = Vector3(1.2, 3.6, 11.5)
+
+[sub_resource type="BoxShape3D" id="Shape_BorderTrailUpper"]
+size = Vector3(1.2, 3.6, 15.5)
+
+[sub_resource type="BoxShape3D" id="Shape_BorderShoulder"]
+size = Vector3(18.2, 3.6, 1.2)
+
+[sub_resource type="BoxShape3D" id="Shape_ExitStopper"]
+size = Vector3(7.5, 3.6, 1.2)
+
+[sub_resource type="SphereShape3D" id="Shape_PickupRadius"]
+radius = 1.25
+
+[sub_resource type="SphereShape3D" id="Shape_MedkitRadius"]
+radius = 1.65
+
+[sub_resource type="SphereShape3D" id="Shape_AmmoRadius"]
+radius = 2.05
+
+[sub_resource type="BoxShape3D" id="Shape_ExitTrigger"]
+size = Vector3(4.6, 2.4, 2.2)
+
+[sub_resource type="BoxShape3D" id="Shape_TeaserTrigger"]
+size = Vector3(5.6, 2.4, 2.4)
+
+[sub_resource type="StyleBoxFlat" id="Style_HudPanel"]
+bg_color = Color(0.06, 0.07, 0.09, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.36, 0.44, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Style_ToastPanel"]
+bg_color = Color(0.08, 0.09, 0.12, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.86, 0.62, 0.24, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Style_SlotBox"]
+bg_color = Color(0.08, 0.095, 0.12, 0.84)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38, 0.44, 0.54, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Style_NotePanel"]
+bg_color = Color(0.07, 0.08, 0.105, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.56, 0.68, 0.84, 0.92)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Area0CrashSiteGreybox" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.819152, 0.353129, -0.451984, 0, 0.788011, 0.615661, 0.573576, 0.50432, -0.645501, 0, 18, 0)
+light_color = Color(0.619608, 0.780392, 0.960784, 1)
+light_energy = 0.72
+light_angular_distance = 2.5
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 85.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_Area0Night")
+
+[node name="TerrainAndTrail" type="Node3D" parent="."]
+
+[node name="WalkableFloor" type="CSGBox3D" parent="TerrainAndTrail"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -10)
+use_collision = true
+size = Vector3(160, 0.5, 168)
+material = SubResource("Mat_JungleMudFloorPBR")
+
+[node name="CrashSkidTrail" parent="TerrainAndTrail" instance=ExtResource("14_skid_trail")]
+transform = Transform3D(0.970296, 0, 0.241922, 0, 1, 0, -0.241922, 0, 0.970296, 0.4, -0.02, 3.0)
+
+[node name="OrganicBorders" type="StaticBody3D" parent="."]
+collision_layer = 32
+collision_mask = 0
+
+[node name="SouthLine" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 27)
+shape = SubResource("Shape_BorderLong")
+
+[node name="SouthWestAngle" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(0.7778, 0, -0.6285, 0, 1, 0, 0.6285, 0, 0.7778, -16.65, 1.8, 24.05)
+shape = SubResource("Shape_BorderCorner")
+
+[node name="SouthEastAngle" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(0.7778, 0, 0.6285, 0, 1, 0, -0.6285, 0, 0.7778, 16.65, 1.8, 24.05)
+shape = SubResource("Shape_BorderCorner")
+
+[node name="WestMain" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.2, 1.8, 2.5)
+shape = SubResource("Shape_BorderSide")
+
+[node name="WestCurveSouth" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(0.927184, 0, 0.374607, 0, 1, 0, -0.374607, 0, 0.927184, -22.5, 1.8, 15.8)
+shape = SubResource("Shape_BorderTrailWall")
+
+[node name="WestCurveNorth" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(0.906308, 0, -0.422618, 0, 1, 0, 0.422618, 0, 0.906308, -21.8, 1.8, -10.8)
+shape = SubResource("Shape_BorderTrailWall")
+
+[node name="EastMain" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.2, 1.8, 2.5)
+shape = SubResource("Shape_BorderSide")
+
+[node name="EastCurveSouth" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(0.927184, 0, -0.374607, 0, 1, 0, 0.374607, 0, 0.927184, 22.5, 1.8, 15.8)
+shape = SubResource("Shape_BorderTrailWall")
+
+[node name="EastCurveNorth" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, 0.906308, 21.8, 1.8, -10.8)
+shape = SubResource("Shape_BorderTrailWall")
+
+[node name="NorthWestShoulder" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(0.9587, 0, 0.2847, 0, 1, 0, -0.2847, 0, 0.9587, -11.15, 1.8, -18.45)
+shape = SubResource("Shape_BorderShoulder")
+
+[node name="NorthEastShoulder" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(0.9587, 0, -0.2847, 0, 1, 0, 0.2847, 0, 0.9587, 11.25, 1.8, -18.45)
+shape = SubResource("Shape_BorderShoulder")
+
+[node name="TrailWestLower" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -4.4, 1.8, -26.5)
+shape = SubResource("Shape_BorderTrailWall")
+
+[node name="TrailWestUpper" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -3.9, 1.8, -38.8)
+shape = SubResource("Shape_BorderTrailUpper")
+
+[node name="TrailEastLower" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 1.6, 1.8, -26.5)
+shape = SubResource("Shape_BorderTrailWall")
+
+[node name="TrailEastUpper" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 2.7, 1.8, -38.8)
+shape = SubResource("Shape_BorderTrailUpper")
+
+[node name="TrailNorthCap" type="CollisionShape3D" parent="OrganicBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.8, -44.8)
+shape = SubResource("Shape_ExitStopper")
+
+[node name="EnvironmentJungle" type="Node3D" parent="."]
+
+[node name="SnappedStump_1" parent="EnvironmentJungle" instance=ExtResource("15_stump")]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, -8.5, 0, 13.2)
+
+[node name="SnappedStump_2" parent="EnvironmentJungle" instance=ExtResource("15_stump")]
+transform = Transform3D(-0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, -0.34202, 8.6, 0, -8.8)
+
+[node name="SnappedStump_3" parent="EnvironmentJungle" instance=ExtResource("15_stump")]
+transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, -9.5, 0, -11.5)
+
+[node name="SnappedStump_4" parent="EnvironmentJungle" instance=ExtResource("15_stump")]
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, 8.2, 0, 12.8)
+
+[node name="FallenLog_1" parent="EnvironmentJungle" instance=ExtResource("16_fallen_log")]
+transform = Transform3D(0.374607, 0, 0.927184, 0, 1, 0, -0.927184, 0, 0.374607, -8.4, 0, 8.5)
+
+[node name="FallenLog_2" parent="EnvironmentJungle" instance=ExtResource("16_fallen_log")]
+transform = Transform3D(0.587785, 0, -0.809017, 0, 1, 0, 0.809017, 0, 0.587785, 8.4, 0, 15.2)
+
+[node name="FallenLog_3" parent="EnvironmentJungle" instance=ExtResource("16_fallen_log")]
+transform = Transform3D(0.927184, 0, -0.374607, 0, 1, 0, 0.374607, 0, 0.927184, -5.8, 0, -13.2)
+
+[node name="FallenLog_GateWest" parent="EnvironmentJungle" instance=ExtResource("16_fallen_log")]
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, -5.4, 0, -21.5)
+
+[node name="FallenLog_GateEast" parent="EnvironmentJungle" instance=ExtResource("16_fallen_log")]
+transform = Transform3D(-0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, -0.984808, 4.4, 0, -21.5)
+
+[node name="MossyRock_1" parent="EnvironmentJungle" instance=ExtResource("17_rock_a")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -10.5, 0, -14.5)
+
+[node name="MossyRock_2" parent="EnvironmentJungle" instance=ExtResource("18_rock_b")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 8.8, 0, -13.5)
+
+[node name="MossyRock_3" parent="EnvironmentJungle" instance=ExtResource("17_rock_a")]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, -18.5, 0, -10.5)
+
+[node name="MossyRock_4" parent="EnvironmentJungle" instance=ExtResource("18_rock_b")]
+transform = Transform3D(-0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, -0.5, 18.8, 0, -10.2)
+
+[node name="MossyRock_5" parent="EnvironmentJungle" instance=ExtResource("17_rock_a")]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, -6.4, 0, 4.5)
+
+[node name="MossyRock_6" parent="EnvironmentJungle" instance=ExtResource("18_rock_b")]
+transform = Transform3D(0.642788, 0, 0.766044, 0, 1, 0, -0.766044, 0, 0.642788, 7.6, 0, -5.2)
+
+[node name="MossyRock_TrailW" parent="EnvironmentJungle" instance=ExtResource("17_rock_a")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -5.4, 0, -27.5)
+
+[node name="MossyRock_TrailE" parent="EnvironmentJungle" instance=ExtResource("18_rock_b")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 2.8, 0, -33.5)
+
+[node name="TrailTree_W1" parent="EnvironmentJungle" instance=ExtResource("19_tree_a")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -6.2, 0, -25.0)
+
+[node name="TrailTree_W2" parent="EnvironmentJungle" instance=ExtResource("20_tree_b")]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, -6.6, 0, -31.8)
+
+[node name="TrailTree_W3" parent="EnvironmentJungle" instance=ExtResource("21_palm")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -5.5, 0, -38.8)
+
+[node name="TrailTree_E1" parent="EnvironmentJungle" instance=ExtResource("20_tree_b")]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 3.2, 0, -25.2)
+
+[node name="TrailTree_E2" parent="EnvironmentJungle" instance=ExtResource("19_tree_a")]
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, 3.8, 0, -32.2)
+
+[node name="TrailTree_E3" parent="EnvironmentJungle" instance=ExtResource("21_palm")]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 4.2, 0, -39.4)
+
+[node name="OuterVistaTrees" type="Node3D" parent="."]
+
+[node name="Zona0A_BadanPesawat" type="Node3D" parent="."]
+
+[node name="C130FuselageCargo" parent="Zona0A_BadanPesawat" instance=ExtResource("3_fuselage")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18.2)
+
+[node name="PlayerSpawn" type="Marker3D" parent="Zona0A_BadanPesawat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 18.8)
+
+[node name="CabinJumpLight_South" type="OmniLight3D" parent="Zona0A_BadanPesawat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 18.6)
+light_color = Color(1, 0.164706, 0.121569, 1)
+light_energy = 1.65
+omni_range = 7.6
+omni_attenuation = 1.25
+
+[node name="CabinJumpLight_North" type="OmniLight3D" parent="Zona0A_BadanPesawat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 14.5)
+light_color = Color(1, 0.164706, 0.121569, 1)
+light_energy = 1.45
+omni_range = 7.4
+omni_attenuation = 1.25
+
+[node name="MedkitCableSparkParticles" type="GPUParticles3D" parent="Zona0A_BadanPesawat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.62, 1.42, 16.2)
+amount = 8
+lifetime = 0.45
+explosiveness = 0.65
+process_material = SubResource("ProcMat_CableSparks")
+draw_pass_1 = SubResource("Mesh_EmberQuad")
+material_override = SubResource("Mat_ParticleAdditive")
+
+[node name="CableSparkLight" type="OmniLight3D" parent="Zona0A_BadanPesawat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.38, 16.2)
+light_color = Color(1, 0.84, 0.56, 1)
+light_energy = 0.65
+omni_range = 3.2
+omni_attenuation = 1.5
+
+[node name="Pickup_Medkit_1" type="Area3D" parent="Zona0A_BadanPesawat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0.04, 10.45)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zona0A_BadanPesawat/Pickup_Medkit_1"]
+shape = SubResource("Shape_MedkitRadius")
+
+[node name="Mesh" parent="Zona0A_BadanPesawat/Pickup_Medkit_1" instance=ExtResource("10_medkit")]
+transform = Transform3D(0.927184, 0.019609, 0.374093, -0.052336, 0.99863, 0, -0.37058, -0.01958, 0.92738, 0, 0, 0)
+
+[node name="EmberLight" type="OmniLight3D" parent="Zona0A_BadanPesawat/Pickup_Medkit_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+light_color = Color(1, 0.921569, 0.8, 1)
+light_energy = 0.72
+omni_range = 2.4
+omni_attenuation = 1.4
+
+[node name="Label3D" type="Label3D" parent="Zona0A_BadanPesawat/Pickup_Medkit_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+billboard = 1
+text = "[E] Medkit"
+font_size = 22
+outline_size = 6
+
+[node name="ZonaTengah_PuingApi" type="Node3D" parent="."]
+
+[node name="C130TurbopropEngineDebris" parent="ZonaTengah_PuingApi" instance=ExtResource("6_engine")]
+transform = Transform3D(0.882948, 0, 0.469472, 0, 1, 0, -0.469472, 0, 0.882948, 0, -0.05, 4.2)
+
+[node name="EngineFireParticles" type="GPUParticles3D" parent="ZonaTengah_PuingApi"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.92, 4.15)
+amount = 28
+lifetime = 0.85
+process_material = SubResource("ProcMat_EngineFire")
+draw_pass_1 = SubResource("Mesh_ParticleQuad")
+material_override = SubResource("Mat_ParticleAdditive")
+
+[node name="EngineEmberParticles" type="GPUParticles3D" parent="ZonaTengah_PuingApi"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 1.0, 4.15)
+amount = 18
+lifetime = 1.35
+process_material = SubResource("ProcMat_EngineEmbers")
+draw_pass_1 = SubResource("Mesh_EmberQuad")
+material_override = SubResource("Mat_ParticleAdditive")
+
+[node name="EngineSmokeParticles" type="GPUParticles3D" parent="ZonaTengah_PuingApi"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.25, 4.15)
+amount = 22
+lifetime = 2.8
+preprocess = 1.4
+process_material = SubResource("ProcMat_EngineSmoke")
+draw_pass_1 = SubResource("Mesh_SmokeQuad")
+material_override = SubResource("Mat_ParticleSmoke")
+
+[node name="CenterFireLight" type="OmniLight3D" parent="ZonaTengah_PuingApi"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.38, 4.25)
+light_color = Color(1, 0.478431, 0.141176, 1)
+light_energy = 2.35
+shadow_enabled = true
+omni_range = 10.5
+omni_attenuation = 1.18
+
+[node name="Zona0B_Kokpit" type="Node3D" parent="."]
+
+[node name="C130CockpitNose" parent="Zona0B_Kokpit" instance=ExtResource("4_cockpit")]
+transform = Transform3D(0.927184, 0, 0.374607, 0, 1, 0, -0.374607, 0, 0.927184, 14.8, -0.07, -0.5)
+
+[node name="Pickup_Weapon_Revolver" type="Area3D" parent="Zona0B_Kokpit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 1.5)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zona0B_Kokpit/Pickup_Weapon_Revolver"]
+shape = SubResource("Shape_MedkitRadius")
+
+[node name="Mesh" parent="Zona0B_Kokpit/Pickup_Weapon_Revolver" instance=ExtResource("12_revolver")]
+transform = Transform3D(1.05044, 0, -0.467747, 0, 1.15, 0, 0.467747, 0, 1.05044, 0, 0, 0)
+
+[node name="EmberLight" type="OmniLight3D" parent="Zona0B_Kokpit/Pickup_Weapon_Revolver"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+light_color = Color(1, 0.84, 0.56, 1)
+light_energy = 0.65
+omni_range = 2.3
+omni_attenuation = 1.4
+
+[node name="Label3D" type="Label3D" parent="Zona0B_Kokpit/Pickup_Weapon_Revolver"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+billboard = 1
+text = "[E] Revolver .38"
+font_size = 24
+outline_size = 6
+
+[node name="CockpitBeaconLight" type="OmniLight3D" parent="Zona0B_Kokpit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9, 1.85, -0.35)
+light_color = Color(1, 0.141176, 0.141176, 1)
+light_energy = 2.4
+shadow_enabled = true
+omni_range = 10.5
+omni_attenuation = 1.15
+
+[node name="Zona0C_SayapKargo" type="Node3D" parent="."]
+
+[node name="C130WingHighBroken" parent="Zona0C_SayapKargo" instance=ExtResource("5_wing")]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, -15, 0, -0.8)
+
+[node name="Pickup_Note_Manifest" type="Area3D" parent="Zona0C_SayapKargo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0, -3.2)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zona0C_SayapKargo/Pickup_Note_Manifest"]
+shape = SubResource("Shape_MedkitRadius")
+
+[node name="Mesh" parent="Zona0C_SayapKargo/Pickup_Note_Manifest" instance=ExtResource("13_manifest")]
+transform = Transform3D(1.10545, 0, 0.316984, 0, 1.15, 0, -0.316984, 0, 1.10545, 0, 0, 0)
+
+[node name="EmberLight" type="OmniLight3D" parent="Zona0C_SayapKargo/Pickup_Note_Manifest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 0.58
+omni_range = 2.1
+omni_attenuation = 1.4
+
+[node name="Label3D" type="Label3D" parent="Zona0C_SayapKargo/Pickup_Note_Manifest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+billboard = 1
+text = "[E] Catatan Manifes"
+font_size = 20
+outline_size = 6
+
+[node name="WingColdLight" type="OmniLight3D" parent="Zona0C_SayapKargo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 2.0, -0.6)
+light_color = Color(0.619608, 0.768627, 1, 1)
+light_energy = 0.62
+omni_range = 8.5
+omni_attenuation = 1.35
+
+[node name="CrashScatterProps" type="Node3D" parent="."]
+
+[node name="PropCargoPallet_CargoExitEast" parent="CrashScatterProps" instance=ExtResource("7_pallet")]
+transform = Transform3D(0.867879, 0, -0.3864, 0, 0.95, 0, 0.3864, 0, 0.867879, 4.6, 0, 10.2)
+
+[node name="Pickup_Ammo_1" type="Area3D" parent="CrashScatterProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 11.2)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CrashScatterProps/Pickup_Ammo_1"]
+shape = SubResource("Shape_AmmoRadius")
+
+[node name="Mesh" parent="CrashScatterProps/Pickup_Ammo_1" instance=ExtResource("11_ammobox")]
+transform = Transform3D(0.951057, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.951057, 0, 0, 0)
+
+[node name="EmberLight" type="OmniLight3D" parent="CrashScatterProps/Pickup_Ammo_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+light_color = Color(1, 0.862745, 0.423529, 1)
+light_energy = 0.68
+omni_range = 2.4
+omni_attenuation = 1.4
+
+[node name="Label3D" type="Label3D" parent="CrashScatterProps/Pickup_Ammo_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+billboard = 1
+text = "[E] Ammo #1"
+font_size = 20
+outline_size = 6
+
+[node name="Pickup_Ammo_2" type="Area3D" parent="CrashScatterProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0, 11.35)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CrashScatterProps/Pickup_Ammo_2"]
+shape = SubResource("Shape_AmmoRadius")
+
+[node name="Mesh" parent="CrashScatterProps/Pickup_Ammo_2" instance=ExtResource("11_ammobox")]
+transform = Transform3D(0.882948, 0, -0.469472, 0, 1, 0, 0.469472, 0, 0.882948, 0, 0, 0)
+
+[node name="EmberLight" type="OmniLight3D" parent="CrashScatterProps/Pickup_Ammo_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+light_color = Color(1, 0.862745, 0.423529, 1)
+light_energy = 0.52
+omni_range = 2.2
+omni_attenuation = 1.4
+
+[node name="Label3D" type="Label3D" parent="CrashScatterProps/Pickup_Ammo_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.78, 0)
+billboard = 1
+text = "[E] Ammo #2"
+font_size = 20
+outline_size = 6
+
+[node name="PropCargoPallet_WingSouth" parent="CrashScatterProps" instance=ExtResource("7_pallet")]
+transform = Transform3D(0.99861, 0, 0.324468, 0, 1.05, 0, -0.324468, 0, 0.99861, -14.6, 0, 5.8)
+
+[node name="PropCargoPallet_WingNorth" parent="CrashScatterProps" instance=ExtResource("7_pallet")]
+transform = Transform3D(0.921781, 0, -0.229826, 0, 0.95, 0, 0.229826, 0, 0.921781, -13.8, 0, -6.4)
+
+[node name="PropParachutePack_WestCargo" parent="CrashScatterProps" instance=ExtResource("8_parachute")]
+transform = Transform3D(0.788011, 0, -0.615661, 0, 1, 0, 0.615661, 0, 0.788011, -5.2, 0, 9.6)
+
+[node name="PropParachutePack_CockpitWay" parent="CrashScatterProps" instance=ExtResource("8_parachute")]
+transform = Transform3D(0.683692, 0, 0.6156, 0, 0.92, 0, -0.6156, 0, 0.683692, 8.2, 0, 5.8)
+
+[node name="PropParachutePack_WingSide" parent="CrashScatterProps" instance=ExtResource("8_parachute")]
+transform = Transform3D(-0.443749, 0, -0.951623, 0, 1.05, 0, 0.951623, 0, -0.443749, -8.8, 0, -4.6)
+
+[node name="PropWreckDebris_SkidSouth" parent="CrashScatterProps" instance=ExtResource("9_debris")]
+transform = Transform3D(0.900606, 0, 0.478861, 0, 1.02, 0, -0.478861, 0, 0.900606, 4.2, 0, 13.8)
+
+[node name="PropWreckDebris_CenterWest" parent="CrashScatterProps" instance=ExtResource("9_debris")]
+transform = Transform3D(0.578722, 0, -0.740729, 0, 0.94, 0, 0.740729, 0, 0.578722, -4.8, 0, 1.8)
+
+[node name="PropWreckDebris_SkidNorth" parent="CrashScatterProps" instance=ExtResource("9_debris")]
+transform = Transform3D(1.02714, 0, -0.333738, 0, 1.08, 0, 0.333738, 0, 1.02714, 5.6, 0, -8.2)
+
+[node name="PropWreckDebris_EastRim" parent="CrashScatterProps" instance=ExtResource("9_debris")]
+transform = Transform3D(0.401487, 0, 0.860993, 0, 0.95, 0, -0.860993, 0, 0.401487, 12.2, 0, -6.8)
+
+[node name="Zona0D_TransisiUtara" type="Node3D" parent="."]
+
+[node name="TrailPaleLight" type="OmniLight3D" parent="Zona0D_TransisiUtara"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.3, -43.2)
+light_color = Color(0.66, 0.76, 0.84, 1)
+light_energy = 0.52
+omni_range = 8.5
+omni_attenuation = 1.4
+
+[node name="ExitToArea1Trigger" type="Area3D" parent="Zona0D_TransisiUtara"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.2, -42)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zona0D_TransisiUtara/ExitToArea1Trigger"]
+shape = SubResource("Shape_ExitTrigger")
+
+[node name="TeaserSpineBrutePoint" type="Marker3D" parent="Zona0D_TransisiUtara"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 0.2, -33.5)
+
+[node name="Label3D" type="Label3D" parent="Zona0D_TransisiUtara/TeaserSpineBrutePoint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+billboard = 1
+modulate = Color(0.95, 0.45, 0.45, 0.9)
+text = "TeaserSpineBrutePoint"
+font_size = 22
+outline_size = 6
+
+[node name="TeaserTrigger" type="Area3D" parent="Zona0D_TransisiUtara"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.2, -30.5)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zona0D_TransisiUtara/TeaserTrigger"]
+shape = SubResource("Shape_TeaserTrigger")
+
+[node name="ZoneLabels" type="Node3D" parent="."]
+
+[node name="Label_0A" type="Label3D" parent="ZoneLabels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7, 18.5)
+billboard = 1
+modulate = Color(0.75, 0.85, 0.96, 0.92)
+text = "ZONA 0A: RUANG KARGO C-130 / SPAWN"
+font_size = 26
+outline_size = 6
+
+[node name="Label_Center" type="Label3D" parent="ZoneLabels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 4.5, 4.2)
+billboard = 1
+modulate = Color(1, 0.72, 0.45, 0.92)
+text = "TURBOPROP API TENGAH"
+font_size = 24
+outline_size = 6
+
+[node name="Label_0B" type="Label3D" parent="ZoneLabels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 4.9, -0.5)
+billboard = 1
+modulate = Color(1, 0.65, 0.58, 0.92)
+text = "ZONA 0B: KOKPIT C-130 & BEACON"
+font_size = 26
+outline_size = 6
+
+[node name="Label_0C" type="Label3D" parent="ZoneLabels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, 4.5, -0.6)
+billboard = 1
+modulate = Color(0.68, 0.86, 0.92, 0.92)
+text = "ZONA 0C: SAYAP & PALET KARGO"
+font_size = 26
+outline_size = 6
+
+[node name="Label_0D_Trail" type="Label3D" parent="ZoneLabels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 4.5, -21.2)
+billboard = 1
+modulate = Color(0.84, 0.92, 0.76, 0.92)
+text = "JALUR HUTAN UTARA (~21 m)"
+font_size = 24
+outline_size = 6
+
+[node name="Label_0D_Exit" type="Label3D" parent="ZoneLabels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 4.5, -42)
+billboard = 1
+modulate = Color(0.84, 0.92, 0.76, 0.92)
+text = "ZONA 0D: JALUR KELUAR -> AREA 1"
+font_size = 26
+outline_size = 6
+
+[node name="DebugHUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="InjuryVignette" type="ColorRect" parent="DebugHUD"]
+material = SubResource("Mat_InjuryVignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CrosshairHUD" parent="DebugHUD" instance=ExtResource("2_crosshair")]
+
+[node name="ChecklistPanel" type="PanelContainer" parent="DebugHUD"]
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 376.0
+offset_bottom = 224.0
+theme_override_styles/panel = SubResource("Style_HudPanel")
+
+[node name="Margin" type="MarginContainer" parent="DebugHUD/ChecklistPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="DebugHUD/ChecklistPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ChecklistLabel" type="Label" parent="DebugHUD/ChecklistPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.97, 1)
+theme_override_font_sizes/font_size = 15
+text = "AREA 0 — CRASH SITE"
+
+[node name="StatusLabel" type="Label" parent="DebugHUD/ChecklistPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.68, 0.64, 1)
+theme_override_font_sizes/font_size = 12
+text = "Status: TERLUKA"
+
+[node name="ActionBarPanel" type="PanelContainer" parent="DebugHUD"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -148.0
+offset_right = 140.0
+offset_bottom = -98.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Style_HudPanel")
+
+[node name="Margin" type="MarginContainer" parent="DebugHUD/ActionBarPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="DebugHUD/ActionBarPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ActionLabel" type="Label" parent="DebugHUD/ActionBarPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_font_sizes/font_size = 13
+text = "Mengambil..."
+horizontal_alignment = 1
+
+[node name="ActionProgress" type="ProgressBar" parent="DebugHUD/ActionBarPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+max_value = 1.0
+show_percentage = false
+
+[node name="InteractPrompt" type="Label" parent="DebugHUD"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -126.0
+offset_right = 240.0
+offset_bottom = -92.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.92)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 17
+text = "[E] Ambil Item"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuickSlotBar" type="HBoxContainer" parent="DebugHUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -270.0
+offset_top = -76.0
+offset_right = 270.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Slot1" type="PanelContainer" parent="DebugHUD/QuickSlotBar"]
+custom_minimum_size = Vector2(170, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_SlotBox")
+
+[node name="Margin" type="MarginContainer" parent="DebugHUD/QuickSlotBar/Slot1"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="Label" type="Label" parent="DebugHUD/QuickSlotBar/Slot1/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.86, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "[1] Revolver: Kosong
+Ammo: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot2" type="PanelContainer" parent="DebugHUD/QuickSlotBar"]
+custom_minimum_size = Vector2(170, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_SlotBox")
+
+[node name="Margin" type="MarginContainer" parent="DebugHUD/QuickSlotBar/Slot2"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="Label" type="Label" parent="DebugHUD/QuickSlotBar/Slot2/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.86, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "[2 / Q] Medkit
+x0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot3" type="PanelContainer" parent="DebugHUD/QuickSlotBar"]
+custom_minimum_size = Vector2(170, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_SlotBox")
+
+[node name="Margin" type="MarginContainer" parent="DebugHUD/QuickSlotBar/Slot3"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="Label" type="Label" parent="DebugHUD/QuickSlotBar/Slot3/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.86, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "[3] Catatan
+Kosong"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NoteLorePanel" type="PanelContainer" parent="DebugHUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -120.0
+offset_right = 240.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_NotePanel")
+
+[node name="Margin" type="MarginContainer" parent="DebugHUD/NoteLorePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="NoteText" type="Label" parent="DebugHUD/NoteLorePanel/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.94, 0.98, 1)
+theme_override_font_sizes/font_size = 15
+text = "MANIFES PENERBANGAN — SEKTOR UTARA
+Rute evakuasi darurat melewati jalur hutan utara menuju Pos Riset Area 1.
+Peringatan: kargo biologis dilaporkan tidak stabil sebelum benturan. Jangan tinggalkan kokpit tanpa senjata api."
+autowrap_mode = 2
+
+[node name="ToastPanel" type="PanelContainer" parent="DebugHUD"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -310.0
+offset_top = 16.0
+offset_right = 310.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("Style_ToastPanel")
+
+[node name="Margin" type="MarginContainer" parent="DebugHUD/ToastPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="ToastLabel" type="Label" parent="DebugHUD/ToastPanel/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.58, 1)
+theme_override_font_sizes/font_size = 15
+text = "Pesan Area 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

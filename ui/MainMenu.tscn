@@ -1,0 +1,111 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/MainMenu.gd" id="1_mm"]
+[ext_resource type="PackedScene" path="res://ui/ControlsPanel.tscn" id="2_ctrl"]
+[ext_resource type="PackedScene" path="res://ui/SettingsPanel.tscn" id="3_set"]
+
+[sub_resource type="StyleBoxFlat" id="Style_MenuCard"]
+content_margin_left = 30.0
+content_margin_top = 26.0
+content_margin_right = 30.0
+content_margin_bottom = 26.0
+bg_color = Color(0.05, 0.07, 0.06, 0.84)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.38, 0.3, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MainMenu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mm")
+
+[node name="SoftScrim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.03, 0.34)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuCard" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_MenuCard")
+
+[node name="VBox" type="VBoxContainer" parent="Center/MenuCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/MenuCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 30
+text = "RIMBA SENYAP"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/MenuCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.78, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+text = "BERTAHAN HIDUP  •  GELOMBANG HUTAN 3D"
+horizontal_alignment = 1
+
+[node name="Sep" type="HSeparator" parent="Center/MenuCard/VBox"]
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Center/MenuCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StartButton" type="Button" parent="Center/MenuCard/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "MULAI"
+
+[node name="TrainingButton" type="Button" parent="Center/MenuCard/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "MODE TRAINING"
+
+[node name="ControlsButton" type="Button" parent="Center/MenuCard/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "KONTROL"
+
+[node name="SettingsButton" type="Button" parent="Center/MenuCard/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "PENGATURAN"
+
+[node name="QuitButton" type="Button" parent="Center/MenuCard/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "KELUAR"
+
+[node name="ControlsPanel" parent="Center" instance=ExtResource("2_ctrl")]
+visible = false
+layout_mode = 2
+
+[node name="SettingsPanel" parent="Center" instance=ExtResource("3_set")]
+visible = false
+layout_mode = 2

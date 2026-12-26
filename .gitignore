@@ -1,0 +1,27 @@
+# Godot 4+ local import cache & OS/editor artifacts
+.godot/
+.godot_imported_backup/
+*.translation
+export_presets.cfg
+*.tmp
+*.log
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Large raw Blender working files & backup saves (scripts in tools/ regenerate them)
+*.blend
+*.blend1
+*.blend2
+
+# Staging / draft / preview / reference folders marked with .gdignore
+assets/reference/
+**/draft_16dir/
+**/preview/
+**/_backup_*/
+
+# Windows / macOS junk
+Thumbs.db
+desktop.ini
+.DS_Store

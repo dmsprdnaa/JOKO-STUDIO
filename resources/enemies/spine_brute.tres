@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EnemyProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+enemy_name = "SpineBrute"
+stance_mode = 1
+parts_folder = "res://assets/sprites/enemies/spine_brute/parts_16dir"
+rig_meta_path = "res://assets/sprites/enemies/spine_brute/parts_16dir/rig_sockets_16dir.json"
+visual_scale = 1.06
+head_scale = 0.64
+head_glow_eyes = true
+tint_color = Color(1, 1, 1, 1)
+has_pelvis_part = false
+headshot_multiplier = 2.0
+body_radius = 0.98
+body_height = 1.95
+attack_stop_distance = 1.98
+hitbox_body_radius = 0.56
+hitbox_body_length = 1.65
+hitbox_head_radius = 0.32
+death_stain_scale = 1.55
+max_hp = 280
+move_speed = 4.45
+patrol_speed = 1.35
+detection_radius = 12.5
+lose_interest_radius = 18.0
+stagger_duration = 0.35
+stagger_headshots_required = 2
+slam_damage = 24
+slam_range = 2.6
+slam_radius = 2.25
+slam_windup = 0.38
+slam_duration = 0.12
+slam_recovery = 0.35
+slam_cooldown = 1.8
+pounce_damage = 30
+pounce_min_range = 3.8
+pounce_max_range = 7.5
+pounce_aoe_radius = 2.75
+pounce_coil_time = 0.25
+pounce_air_time = 0.35
+pounce_crash_time = 0.15
+pounce_recovery_time = 0.4
+pounce_cooldown = 4.5
